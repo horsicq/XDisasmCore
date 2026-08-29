@@ -317,8 +317,8 @@ bool XDisasmAbstract::isCondJumpOpcode(XBinary::DMFAMILY dmFamily, quint32 nOpco
             bResult = true;
         }
     } else if (dmFamily == XBinary::DMFAMILY_MIPS) {
-        if ((nOpcodeID == MIPS_INS_BEQ) || (nOpcodeID == MIPS_INS_BNE) || (nOpcodeID == MIPS_INS_BGEZ) || (nOpcodeID == MIPS_INS_BGTZ) ||
-            (nOpcodeID == MIPS_INS_BLEZ) || (nOpcodeID == MIPS_INS_BLTZ)) {
+        if ((nOpcodeID == MIPS_INS_BEQ) || (nOpcodeID == MIPS_INS_BNE) || (nOpcodeID == MIPS_INS_BGEZ) || (nOpcodeID == MIPS_INS_BGTZ) || (nOpcodeID == MIPS_INS_BLEZ) ||
+            (nOpcodeID == MIPS_INS_BLTZ)) {
             bResult = true;
         }
     } else if (dmFamily == XBinary::DMFAMILY_PPC) {
@@ -481,8 +481,7 @@ bool XDisasmAbstract::isDebugRegister(XBinary::DMFAMILY dmFamily, const QString 
         const QString _sRegister = removeRegPrefix(dmFamily, sRegister, syntax);
 
         if (!_sRegister.isEmpty()) {
-            bResult = (_sRegister == "dr0") || (_sRegister == "dr1") || (_sRegister == "dr2") || (_sRegister == "dr3") || (_sRegister == "dr6") ||
-                      (_sRegister == "dr7");
+            bResult = (_sRegister == "dr0") || (_sRegister == "dr1") || (_sRegister == "dr2") || (_sRegister == "dr3") || (_sRegister == "dr6") || (_sRegister == "dr7");
         }
     }
     // TODO Other archs
